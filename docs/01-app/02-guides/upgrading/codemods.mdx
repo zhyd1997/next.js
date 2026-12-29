@@ -118,6 +118,27 @@ See the [Adopting Partial Prefetching](/docs/app/guides/adopting-partial-prefetc
 
 ### 16.0
 
+#### Migrate deprecated `priority` prop on `next/image` to `preload`
+
+##### `next-image-priority-to-preload`
+
+```bash filename="Terminal"
+npx @next/codemod@latest next-image-priority-to-preload .
+```
+
+This codemod replaces the deprecated `priority` prop with [`preload`](/docs/app/api-reference/components/image#preload) on [`next/image`](/docs/app/api-reference/components/image) components and `getImageProps()` calls, preserving the same preloading behavior. It leaves `next/legacy/image` untouched.
+
+> **Good to know**: If an image only needs eager loading without inserting a `<link rel="preload">` hint in `<head>`, use [`loading="eager"`](/docs/app/api-reference/components/image#loading) instead.
+
+```diff filename="app/page.tsx"
+  import Image from 'next/image'
+
+  export default function Page() {
+-   return <Image src="/hero.jpg" alt="Hero" width={800} height={600} priority />
++   return <Image src="/hero.jpg" alt="Hero" width={800} height={600} preload />
+  }
+```
+
 #### Remove `experimental_ppr` Route Segment Config from App Router pages and layouts
 
 ##### `remove-experimental-ppr`

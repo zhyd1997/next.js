@@ -849,6 +849,16 @@ const nextConfig = {
 module.exports = nextConfig
 ```
 
+### `priority` Prop (deprecated)
+
+The `priority` prop on `next/image` is deprecated. Use [`preload`](/docs/app/api-reference/components/image#preload) to preserve preloading behavior, or [`loading="eager"`](/docs/app/api-reference/components/image#loading) when preloading in `<head>` is not needed.
+
+A [codemod](/docs/app/guides/upgrading/codemods#next-image-priority-to-preload) is available to migrate existing `priority` usage on `next/image` and `getImageProps` to `preload`:
+
+```bash filename="Terminal"
+npx @next/codemod@canary next-image-priority-to-preload .
+```
+
 ### `next/legacy/image` Component (deprecated)
 
 The `next/legacy/image` component is deprecated. Use `next/image` instead:

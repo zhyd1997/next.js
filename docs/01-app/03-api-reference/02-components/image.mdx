@@ -294,7 +294,7 @@ React may also automatically preload eagerly loaded images during server renderi
 
 #### `priority`
 
-Starting with Next.js 16, the `priority` property is deprecated. Use [`preload`](#preload) to preserve the same preloading behavior, or [`loading="eager"`](#loading) if you only need to disable lazy loading.
+Starting with Next.js 16, the `priority` property is deprecated. Use [`preload`](#preload) to preserve the same preloading behavior, or [`loading="eager"`](#loading) if you only need to disable lazy loading. A [codemod](/docs/app/guides/upgrading/codemods#next-image-priority-to-preload) is available to automatically migrate `priority` to `preload`.
 
 #### `loading`
 

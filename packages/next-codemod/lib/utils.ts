@@ -147,6 +147,11 @@ export const TRANSFORMER_INQUIRER_CHOICES = [
     version: '16.0.0-canary.11',
   },
   {
+    title: 'Migrate deprecated `priority` prop on `next/image` to `preload`',
+    value: 'next-image-priority-to-preload',
+    version: '16.0.0-canary.12',
+  },
+  {
     title:
       'Add `export const instant = false` to App Router pages and layouts to ease Cache Components adoption',
     value: 'cache-components-instant-false',
